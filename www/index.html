@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>1000词 · 图文单词卡</title>
+<title>小茶1000词 · 图文单词卡</title>
 <style>
 *{box-sizing:border-box}
 :root{--fs:17px;--bg:#eef1f5;--paper:#fffdf7;--ink:#1a2433;--mut:#5c6a7a;--blue:#0057a8;--blue2:#0a6fc4;--red:#c8102e;--line:#d9dee6;--chip:#e6edf5;--good:#12805c;--gold:#e8a100;--shadow:0 10px 30px rgba(20,40,70,.14)}
@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.55 -apple-s
 button,select,input{min-height:40px;font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px}
 button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-.wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.wrap{max-width:760px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 14px 40px}
 .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .top h1{font-size:1.25rem;margin:0;color:var(--blue);letter-spacing:.02em}
 .top h1 small{display:block;font-size:.72rem;color:var(--mut);font-weight:400;letter-spacing:.18em}
@@ -25,14 +25,14 @@ button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--good));border-radius:999px;transition:width .4s}
 .ptext{font-size:.82rem;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}
 .ptext b{color:var(--ink)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.actions button{flex:1;min-width:100px;font-weight:700;white-space:nowrap;padding:9px 6px;font-size:.97rem}
+.actions{display:flex;gap:8px;margin:14px 0}
+.actions button{flex:1 1 0;min-width:0;height:46px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;font-size:.95rem;border-radius:999px}
 .actions .primary{background:var(--red);border-color:var(--red);color:#fff}
-.cats{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
-.cats button{flex:1;min-width:72px;white-space:nowrap;padding:8px 4px;font-size:.95rem}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters input{flex:2;min-width:150px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper)}
-.filters select{flex:1;min-width:104px;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--paper)}
+.cats{display:flex;gap:8px;margin:6px 0 10px}
+.cats button{flex:1 1 0;min-width:0;height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;font-size:.92rem;border-radius:999px}
+.filters{display:flex;gap:8px;align-items:stretch}
+.filters input{flex:2 1 0;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--paper);font-size:.95rem}
+.filters select{flex:1 1 0;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 6px;background:var(--paper);font-size:.92rem}
 /* dictionary card */
 .card{margin-top:16px;background:var(--paper);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
 .illus{position:relative;min-height:218px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;border:0;width:100%;border-radius:0;padding:26px 16px 52px}
@@ -61,15 +61,15 @@ button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight
 .hiddenAns .answer{filter:blur(9px);user-select:none}
 .revealBtn{width:100%;margin-top:14px;background:var(--gold);border-color:var(--gold);color:#3a2a00;font-weight:800;border-radius:12px;display:none}
 .hiddenAns .revealBtn{display:block}
-.cardBtns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.cardBtns button{flex:1;min-width:100px;font-weight:700}
+.cardBtns{display:flex;gap:8px;margin-top:16px}
+.cardBtns button{flex:1 1 0;min-width:0;height:44px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .cardBtns .fav.on{background:var(--gold);border-color:var(--gold);color:#3a2a00}
 .cardBtns .master.on{background:var(--good);border-color:var(--good);color:#fff}
 .nav{display:flex;align-items:center;gap:8px;margin-top:14px}
-.nav button{flex:1;font-weight:700;padding:11px 6px}
+.nav button{flex:1 1 0;min-width:0;height:46px;font-weight:700;padding:0 6px;white-space:nowrap}
 .nav .count{flex:0 0 auto;color:var(--mut);font-size:.9rem;min-width:76px;text-align:center}
-.toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.toggles button{flex:1;min-width:104px;font-size:.92rem}
+.toggles{display:flex;gap:8px;margin-top:12px}
+.toggles button{flex:1 1 0;min-width:0;height:42px;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .empty{text-align:center;color:var(--mut);padding:48px 16px;background:var(--paper);border-radius:18px;margin-top:16px}
 /* list */
 .list{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -97,7 +97,7 @@ footer{color:var(--mut);font-size:.8rem;text-align:center;margin-top:30px;line-h
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>1000词 · 图文单词卡<small>DAILY · NEWS · IELTS</small></h1>
+    <h1>小茶1000词 · 图文单词卡<small>DAILY · NEWS · IELTS</small></h1>
     <div class="sp"></div>
     <button class="iconbtn" id="fontDown" aria-label="减小字号">A−</button>
     <button class="iconbtn" id="fontUp" aria-label="增大字号">A＋</button>
@@ -130,7 +130,7 @@ footer{color:var(--mut);font-size:.8rem;text-align:center;margin-top:30px;line-h
 
   <main id="main"></main>
 
-  <footer>选词覆盖日常用语、新闻高频与雅思核心，共 1000 词。<br>全部释义、例句、搭配与记忆提示均为原创编写，非任何词典原文。<br>点配图或喇叭听发音；收藏与已掌握进度保存在本机浏览器。</footer>
+  <footer>选词覆盖日常用语、新闻高频与雅思核心，共 1000 词。<br>全部释义、例句、搭配与记忆提示均为原创编写，非任何词典原文。<br>点配图或喇叭听发音；收藏与已掌握进度保存在本机浏览器。<div style="margin-top:6px">小茶软件说</div></footer>
 </div>
 
 <script>
