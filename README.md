@@ -29,3 +29,7 @@ cd android && ./gradlew assembleDebug
 ## 许可证
 
 MIT。单词释义与例句为原创内容。
+
+---
+
+版权所有 © 小茶软件说
