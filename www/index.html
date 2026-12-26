@@ -82,6 +82,23 @@ button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight
 .lrow .lz{color:var(--mut);font-size:.82rem}
 .lrow .marks{margin-left:auto;flex:0 0 auto}
 .moreBtn{width:100%;margin-top:12px;font-weight:700}
+/* wrong book */
+.whead{display:flex;align-items:center;gap:8px;margin-top:16px}
+.whead .wt{font-weight:800;font-size:1rem}
+.whead button{height:42px;font-size:.78rem;font-weight:700;border-radius:999px;padding:0 12px;white-space:nowrap}
+.whead .wreview{background:var(--red);border-color:var(--red);color:#fff}
+.wrow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:4px 8px 4px 0;min-height:56px}
+.wrow:last-child{border-bottom:0}
+.wrow .wmain{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:transparent;border-radius:0;padding:6px 4px}
+.wrow .e{font-size:1.3rem;line-height:1;width:52px;text-align:center;flex:0 0 52px;white-space:nowrap;overflow:hidden}
+.wrow .lt{flex:1 1 auto;min-width:0}
+.wrow .lw{font-weight:800;color:var(--blue);font-family:Georgia,serif;font-size:.98rem}
+.wrow .lz{color:var(--mut);font-size:.82rem}
+.wrow .wmeta{flex:0 0 auto;text-align:right;color:var(--red);font-size:.74rem;line-height:1.45;white-space:nowrap}
+.wrow .wmeta .wt2{color:var(--mut)}
+.wrow .wdel{flex:0 0 auto;width:38px;height:38px;padding:0;border-radius:50%;color:var(--mut);font-size:.95rem}
+.quiz .qnote{margin-top:10px;color:var(--good);font-weight:700}
+.quiz .qremove{margin-top:10px;height:42px;border-radius:999px;font-weight:700;font-size:.8rem;padding:0 16px}
 /* quiz */
 .quiz{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px}
 .quiz .qmeta{color:var(--mut);font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
@@ -105,11 +122,12 @@ footer{color:var(--mut);font-size:.74rem;text-align:left;margin-top:30px;line-he
   </div>
 
   <div class="progress"><i id="pbar" style="width:0%"></i></div>
-  <div class="ptext"><span>已掌握 <b id="pMaster">0</b>/1000</span><span>收藏生词 <b id="pFav">0</b></span><span id="pPct">0%</span></div>
+  <div class="ptext"><span>已掌握 <b id="pMaster">0</b>/1000</span><span>收藏生词 <b id="pFav">0</b></span><span>错词 <b id="pWrong">0</b></span><span id="pPct">0%</span></div>
 
   <div class="actions">
     <button class="primary" id="dailyBtn">📅 每日20词</button>
     <button id="quizBtn">✏️ 小测验</button>
+    <button id="wrongBtn">📕 错词本</button>
     <button id="listBtn">☰ 列表浏览</button>
   </div>
 
@@ -124,13 +142,13 @@ footer{color:var(--mut);font-size:.74rem;text-align:left;margin-top:30px;line-he
     <select id="themeSel"><option value="">主题</option></select>
     <select id="statusSel">
       <option value="">状态</option><option value="fav">★ 收藏生词</option>
-      <option value="unmastered">未掌握</option><option value="mastered">✓ 已掌握</option>
+      <option value="wrong">✗ 错词本</option><option value="unmastered">未掌握</option><option value="mastered">✓ 已掌握</option>
     </select>
   </div>
 
   <main id="main"></main>
 
-  <footer>选词覆盖日常用语、新闻高频与雅思核心，共 1000 词。<br>全部释义、例句、搭配与记忆提示均为原创编写，非任何词典原文。<br>点配图或喇叭听发音；收藏与已掌握进度保存在本机浏览器。<div style="margin-top:6px">版权所有 © 小茶软件说</div></footer>
+  <footer>选词覆盖日常用语、新闻高频与雅思核心，共 1000 词。<br>全部释义、例句、搭配与记忆提示均为原创编写，非任何词典原文。<br>点配图或喇叭听发音；收藏、已掌握与错词本保存在本机。<div style="margin-top:6px">版权所有 © 小茶软件说</div></footer>
 </div>
 
 <script>
@@ -138,10 +156,11 @@ var DATA=[["accelerate","/əkˈseləreɪt/","v.","加速","go faster","The car a
 // fields: w,ipa,pos,zh,def,ex,exzh,col,tip,cat,theme,level,emoji
 var CATN={daily:"日常用语",news:"新闻高频",ielts:"雅思核心"};
 var GRAD={"交通":"linear-gradient(135deg,#7ec8f7,#2b7cd3)","休闲":"linear-gradient(135deg,#ffd98a,#ff9d76)","健康":"linear-gradient(135deg,#a8e6cf,#3aa981)","天气":"linear-gradient(135deg,#aee1ff,#6a9fe8)","家居":"linear-gradient(135deg,#ffe3b3,#e8a87c)","情绪":"linear-gradient(135deg,#ffc2d4,#b388eb)","旅行":"linear-gradient(135deg,#8ee3d8,#2a9d8f)","社交":"linear-gradient(135deg,#ffd6a5,#f4845f)","职场":"linear-gradient(135deg,#b8c6e8,#5b7bb4)","购物":"linear-gradient(135deg,#ffb3c6,#e85d8a)","饮食":"linear-gradient(135deg,#ffe29a,#f2a541)","商业":"linear-gradient(135deg,#a9c6e8,#3d6ea5)","政治":"linear-gradient(135deg,#c3cfe2,#5a6b8c)","法律":"linear-gradient(135deg,#d6c9a8,#8a7a4d)","环境":"linear-gradient(135deg,#b7e4c7,#40916c)","社会":"linear-gradient(135deg,#f2c6a0,#c97b4a)","科技":"linear-gradient(135deg,#a5b4fc,#6366f1)","经济":"linear-gradient(135deg,#fde68a,#d97706)","健康文化":"linear-gradient(135deg,#fbcfe8,#c26d9e)","城市":"linear-gradient(135deg,#bae6fd,#64748b)","学术表达":"linear-gradient(135deg,#ddd6fe,#7c6bb8)","教育":"linear-gradient(135deg,#bbf7d0,#4d9e6b)"};
-var store={fav:{},master:{},accent:"en-GB",fs:15,theme:""};
+var store={fav:{},master:{},wrong:{},accent:"en-GB",fs:15,theme:""};
 try{var s=JSON.parse(localStorage.getItem("vocab1000")||"{}");for(var k in s)store[k]=s[k];}catch(e){}
+if(!store.wrong||typeof store.wrong!=="object")store.wrong={};
 function save(){try{localStorage.setItem("vocab1000",JSON.stringify(store));}catch(e){}}
-var state={cat:"all",theme:"",q:"",status:"",mode:"card",idx:0,list:[],daily:false,flip:false,revealed:true,shown:120,quiz:null};
+var state={cat:"all",theme:"",q:"",status:"",mode:"card",idx:0,list:[],daily:false,flip:false,revealed:true,shown:120,quiz:null,quizWrong:false,confirmClear:false};
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function dailyList(){
   var d=new Date(),seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),arr=DATA.map(function(_,i){return i;});
@@ -160,6 +179,7 @@ function refilter(keep){
       if(state.status==="fav"&&!store.fav[x[0]])return;
       if(state.status==="mastered"&&!store.master[x[0]])return;
       if(state.status==="unmastered"&&store.master[x[0]])return;
+      if(state.status==="wrong"&&!store.wrong[x[0]])return;
       state.list.push(i);
     });
   }
@@ -170,9 +190,13 @@ function progress(){
   var m=Object.keys(store.master).length,f=Object.keys(store.fav).length;
   document.getElementById("pMaster").textContent=m;
   document.getElementById("pFav").textContent=f;
+  document.getElementById("pWrong").textContent=Object.keys(store.wrong).length;
   document.getElementById("pPct").textContent=Math.round(m/10)+"% 已掌握";
   document.getElementById("pbar").style.width=(m/10)+"%";
 }
+function wrongIdx(){var r=[];DATA.forEach(function(x,i){if(store.wrong[x[0]])r.push(i);});r.sort(function(a,b){return (store.wrong[DATA[b][0]].t||0)-(store.wrong[DATA[a][0]].t||0);});return r;}
+function fmtTime(t){if(!t)return "";var d=new Date(t),p=function(n){return (n<10?"0":"")+n;};return (d.getMonth()+1)+"月"+d.getDate()+"日 "+p(d.getHours())+":"+p(d.getMinutes());}
+function recordWrong(w){var e=store.wrong[w]||{n:0,t:0};e.n=(e.n||0)+1;e.t=Date.now();store.wrong[w]=e;}
 function speak(text){
   /* 原生App环境（Capacitor）：安卓WebView的speechSynthesis通常不可用，改用原生TTS插件 */
   try{
@@ -198,9 +222,11 @@ function render(){
   document.querySelectorAll("#cats button").forEach(function(b){b.classList.toggle("on",b.dataset.cat===state.cat&&!state.daily);});
   document.getElementById("dailyBtn").classList.toggle("on",state.daily);
   document.getElementById("listBtn").classList.toggle("on",state.mode==="list");
-  document.getElementById("quizBtn").classList.toggle("on",state.mode==="quiz");
+  document.getElementById("quizBtn").classList.toggle("on",state.mode==="quiz"&&!state.quizWrong);
+  document.getElementById("wrongBtn").classList.toggle("on",state.mode==="wrong"||(state.mode==="quiz"&&state.quizWrong));
   var main=document.getElementById("main");
   if(state.mode==="quiz")return renderQuiz(main);
+  if(state.mode==="wrong")return renderWrong(main);
   if(!state.list.length){main.innerHTML='<div class="empty">没有符合条件的词。<br>换个关键词，或清除筛选再看看。</div>';return;}
   if(state.mode==="list")return renderList(main);
   var x=DATA[state.list[state.idx]],w=x[0];
@@ -251,8 +277,33 @@ function renderList(main){
   main.querySelectorAll(".lrow").forEach(function(r){r.onclick=function(){state.idx=+r.dataset.pos;state.mode="card";state.revealed=!state.flip;render();window.scrollTo(0,0);};});
   var mb=document.getElementById("moreBtn");if(mb)mb.onclick=function(){state.shown+=200;renderList(main);};
 }
+function renderWrong(main){
+  var idx=wrongIdx();
+  var html='<div class="whead"><span class="wt">📕 错词本（'+idx.length+'）</span><span class="sp"></span>';
+  if(idx.length)html+='<button class="wreview" id="wReview">专项复习</button><button id="wClear">'+(state.confirmClear?"确认清空？":"清空")+'</button>';
+  html+='</div>';
+  if(!idx.length){main.innerHTML=html+'<div class="empty">错词本是空的。<br>小测验答错的词会自动收进来。</div>';return;}
+  html+='<div class="list" style="margin-top:12px">';
+  idx.forEach(function(i,pos){
+    var x=DATA[i],e=store.wrong[x[0]];
+    html+='<div class="wrow"><button class="wmain" data-pos="'+pos+'"><span class="e">'+x[12]+'</span><span class="lt"><span class="lw">'+esc(x[0])+'</span> <span class="lz">'+esc(x[2])+' '+esc(x[3])+'</span></span></button>'
+    +'<span class="wmeta">错 '+(e.n||1)+' 次<br><span class="wt2">'+fmtTime(e.t)+'</span></span>'
+    +'<button class="wdel" data-w="'+esc(x[0])+'" aria-label="移出错词本">✕</button></div>';
+  });
+  html+='</div>';
+  main.innerHTML=html;
+  main.querySelectorAll(".wmain").forEach(function(r){r.onclick=function(){state.list=wrongIdx();state.idx=+r.dataset.pos;state.daily=false;state.mode="card";state.revealed=!state.flip;render();window.scrollTo(0,0);};});
+  main.querySelectorAll(".wdel").forEach(function(b){b.onclick=function(){delete store.wrong[b.dataset.w];save();render();};});
+  document.getElementById("wReview").onclick=function(){state.quizWrong=true;state.quiz=null;state.mode="quiz";newQuiz();render();window.scrollTo(0,0);};
+  document.getElementById("wClear").onclick=function(){
+    if(!state.confirmClear){state.confirmClear=true;render();return;}
+    store.wrong={};state.confirmClear=false;save();render();
+  };
+}
 function newQuiz(){
-  var pool=state.list.length>=8?state.list:DATA.map(function(_,i){return i;});
+  var pool;
+  if(state.quizWrong){pool=wrongIdx();if(!pool.length){state.mode="wrong";state.quiz=null;return;}}
+  else pool=state.list.length>=8?state.list:DATA.map(function(_,i){return i;});
   var i=pool[Math.floor(Math.random()*pool.length)],opts=[i];
   while(opts.length<4){var j=Math.floor(Math.random()*DATA.length);if(opts.indexOf(j)<0)opts.push(j);}
   opts.sort(function(){return Math.random()-.5;});
@@ -262,7 +313,7 @@ function newQuiz(){
 function renderQuiz(main){
   if(!state.quiz)newQuiz();
   var q=state.quiz,x=DATA[q.i];
-  var html='<div class="quiz"><div class="qmeta"><span>看中文，选英文</span><span>得分 <b>'+q.score+' / '+q.total+'</b></span></div>'
+  var html='<div class="quiz"><div class="qmeta"><span>'+(state.quizWrong?"错词专项复习（剩 "+wrongIdx().length+"）":"看中文，选英文")+'</span><span>得分 <b>'+q.score+' / '+q.total+'</b></span></div>'
   +'<div class="qemoji">'+x[12]+'</div><div class="qzh">'+esc(x[3])+'</div>'
   +'<div style="text-align:center;color:var(--mut)">'+esc(x[2])+' · '+CATN[x[9]]+' · '+esc(x[10])+'</div><div class="opts">';
   q.opts.forEach(function(oi){
@@ -270,27 +321,36 @@ function renderQuiz(main){
     html+='<button class="'+cls+'" data-oi="'+oi+'" '+(q.done?"disabled":"")+'>'+esc(DATA[oi][0])+'</button>';
   });
   html+='</div>';
+  if(q.done&&q.note)html+='<div class="qnote">'+esc(q.note)+'</div>';
+  if(q.done&&!state.quizWrong&&store.wrong[x[0]])html+='<button class="qremove" id="qRemove">✓ 已记住，移出错词本</button>';
   if(q.done)html+='<div style="margin-top:16px"><b style="color:var(--blue);font-family:Georgia,serif;font-size:1.2rem">'+esc(x[0])+'</b> '+esc(x[1])+'<div class="ex">'+boldEx(x)+'</div><div class="exzh">'+esc(x[6])+'</div></div><button class="next" id="qNext">下一题 →</button>';
-  html+='<button class="next" id="qExit" style="background:var(--chip);color:var(--ink);border-color:var(--line)">回到单词卡</button></div>';
+  html+='<button class="next" id="qExit" style="background:var(--chip);color:var(--ink);border-color:var(--line)">'+(state.quizWrong?"回到错词本":"回到单词卡")+'</button></div>';
   main.innerHTML=html;
   main.querySelectorAll(".opts button").forEach(function(b){b.onclick=function(){
-    q.picked=+b.dataset.oi;q.done=true;q.total++;if(q.picked===q.i)q.score++;else{store.fav[x[0]]=1;save();}
+    q.picked=+b.dataset.oi;q.done=true;q.total++;
+    if(q.picked===q.i){q.score++;if(state.quizWrong&&store.wrong[x[0]]){delete store.wrong[x[0]];save();q.note="✓ 答对，已移出错词本";}}
+    else{store.fav[x[0]]=1;recordWrong(x[0]);save();q.note="✗ 已收进错词本（错 "+store.wrong[x[0]].n+" 次）";}
     render();speak(x[0]);
   };});
   var n=document.getElementById("qNext");if(n)n.onclick=function(){newQuiz();render();};
-  document.getElementById("qExit").onclick=function(){state.mode="card";render();};
+  var qr=document.getElementById("qRemove");if(qr)qr.onclick=function(){delete store.wrong[x[0]];save();q.note="✓ 已移出错词本";render();};
+  document.getElementById("qExit").onclick=function(){state.mode=state.quizWrong?"wrong":"card";state.quizWrong=false;render();};
 }
 // controls
 var themes=[];DATA.forEach(function(x){if(themes.indexOf(x[10])<0)themes.push(x[10]);});
 var sel=document.getElementById("themeSel");
 themes.forEach(function(t){var o=document.createElement("option");o.value=t;o.textContent=t;sel.appendChild(o);});
-document.querySelectorAll("#cats button").forEach(function(b){b.onclick=function(){state.cat=b.dataset.cat;state.daily=false;state.mode=state.mode==="quiz"?"card":state.mode;refilter();render();};});
-sel.onchange=function(){state.theme=sel.value;state.daily=false;refilter();render();};
-document.getElementById("statusSel").onchange=function(e){state.status=e.target.value;state.daily=false;refilter();render();};
-document.getElementById("search").oninput=function(e){state.q=e.target.value;state.daily=false;if(state.mode==="quiz")state.mode="card";refilter();render();};
+document.querySelectorAll("#cats button").forEach(function(b){b.onclick=function(){state.cat=b.dataset.cat;state.daily=false;if(state.mode==="quiz"||state.mode==="wrong"){state.mode="card";state.quizWrong=false;}refilter();render();};});
+sel.onchange=function(){state.theme=sel.value;state.daily=false;if(state.mode==="quiz"||state.mode==="wrong"){state.mode="card";state.quizWrong=false;}refilter();render();};
+document.getElementById("statusSel").onchange=function(e){state.status=e.target.value;state.daily=false;if(state.mode==="quiz"||state.mode==="wrong"){state.mode="card";state.quizWrong=false;}refilter();render();};
+document.getElementById("search").oninput=function(e){state.q=e.target.value;state.daily=false;if(state.mode==="quiz"||state.mode==="wrong"){state.mode="card";state.quizWrong=false;}refilter();render();};
 document.getElementById("dailyBtn").onclick=function(){state.daily=!state.daily;state.mode="card";refilter();render();window.scrollTo(0,0);};
 document.getElementById("listBtn").onclick=function(){state.mode=state.mode==="list"?"card":"list";render();};
-document.getElementById("quizBtn").onclick=function(){state.mode=state.mode==="quiz"?"card":"quiz";if(state.mode==="quiz"&&!state.quiz)newQuiz();render();};
+document.getElementById("quizBtn").onclick=function(){
+  if(state.mode==="quiz"&&!state.quizWrong){state.mode="card";}
+  else{state.mode="quiz";if(state.quizWrong){state.quizWrong=false;state.quiz=null;}if(!state.quiz)newQuiz();}
+  render();};
+document.getElementById("wrongBtn").onclick=function(){state.confirmClear=false;state.mode=state.mode==="wrong"?"card":"wrong";state.quizWrong=false;render();window.scrollTo(0,0);};
 document.addEventListener("keydown",function(e){
   if(state.mode!=="card"||/INPUT|SELECT/.test(document.activeElement.tagName))return;
   if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);
