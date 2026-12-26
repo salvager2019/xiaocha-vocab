@@ -99,8 +99,6 @@ footer{color:var(--mut);font-size:.8rem;text-align:center;margin-top:30px;line-h
   <div class="top">
     <h1>小茶1000词 · 图文单词卡<small>DAILY · NEWS · IELTS</small></h1>
     <div class="sp"></div>
-    <button class="iconbtn" id="fontDown" aria-label="减小字号">A−</button>
-    <button class="iconbtn" id="fontUp" aria-label="增大字号">A＋</button>
     <button class="iconbtn" id="themeBtn" aria-label="深浅色切换">🌙</button>
   </div>
 
@@ -297,8 +295,6 @@ document.addEventListener("keydown",function(e){
 });
 // font + theme
 function applyFs(){document.documentElement.style.setProperty("--fs",store.fs+"px");}
-document.getElementById("fontUp").onclick=function(){store.fs=Math.min(21,store.fs+1);save();applyFs();};
-document.getElementById("fontDown").onclick=function(){store.fs=Math.max(14,store.fs-1);save();applyFs();};
 function applyTheme(){
   document.body.classList.remove("dark","light");
   if(store.theme)document.body.classList.add(store.theme);
