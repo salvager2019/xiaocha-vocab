@@ -26,13 +26,13 @@ button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight
 .ptext{font-size:.76rem;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}
 .ptext b{color:var(--ink)}
 .actions{display:flex;gap:8px;margin:14px 0}
-.actions button{flex:1 1 0;min-width:0;height:46px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;font-size:.88rem;border-radius:999px}
+.actions button{flex:1 1 0;min-width:0;height:46px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;font-size:.8rem;letter-spacing:0;border-radius:999px}
 .actions .primary{background:var(--red);border-color:var(--red);color:#fff}
 .cats{display:flex;gap:8px;margin:6px 0 10px}
-.cats button{flex:1 1 0;min-width:0;height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;font-size:.85rem;border-radius:999px}
+.cats button{flex:1 1 0;min-width:0;height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1px;font-size:.78rem;letter-spacing:0;border-radius:999px}
 .filters{display:flex;gap:8px;align-items:stretch}
-.filters input{flex:2 1 0;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--paper);font-size:.88rem}
-.filters select{flex:1 1 0;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 6px;background:var(--paper);font-size:.85rem}
+.filters input{flex:2 1 0;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 8px;background:var(--paper);font-size:.8rem}
+.filters select{flex:1 1 0;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 2px;background:var(--paper);font-size:.78rem}
 /* dictionary card */
 .card{margin-top:16px;background:var(--paper);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
 .illus{position:relative;min-height:218px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;border:0;width:100%;border-radius:0;padding:26px 16px 52px}
@@ -63,14 +63,14 @@ button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight
 .revealBtn{width:100%;margin-top:14px;background:var(--gold);border-color:var(--gold);color:#3a2a00;font-weight:800;border-radius:12px;display:none}
 .hiddenAns .revealBtn{display:block}
 .cardBtns{display:flex;gap:8px;margin-top:16px}
-.cardBtns button{flex:1 1 0;min-width:0;height:44px;font-weight:700;border-radius:999px;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.cardBtns button{flex:1 1 0;min-width:0;height:44px;font-weight:700;border-radius:999px;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .cardBtns .fav.on{background:var(--gold);border-color:var(--gold);color:#3a2a00}
 .cardBtns .master.on{background:var(--good);border-color:var(--good);color:#fff}
 .nav{display:flex;align-items:center;gap:8px;margin-top:14px}
-.nav button{flex:1 1 0;min-width:0;height:46px;font-weight:700;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem;border-radius:999px}
+.nav button{flex:1 1 0;min-width:0;height:46px;font-weight:700;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.78rem;border-radius:999px}
 .nav .count{flex:0 1 auto;color:var(--mut);font-size:.85rem;min-width:54px;text-align:center;white-space:nowrap}
 .toggles{display:flex;gap:8px;margin-top:12px}
-.toggles button{flex:1 1 0;min-width:0;height:44px;font-size:.84rem;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.toggles button{flex:1 1 0;min-width:0;height:44px;font-size:.78rem;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .empty{text-align:center;color:var(--mut);padding:48px 16px;background:var(--paper);border-radius:18px;margin-top:16px}
 /* list */
 .list{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -120,10 +120,10 @@ footer{color:var(--mut);font-size:.74rem;text-align:left;margin-top:30px;line-he
     <button data-cat="ielts">雅思 325</button>
   </div>
   <div class="filters">
-    <input id="search" type="search" placeholder="搜英文或中文，如 motel / 护照">
-    <select id="themeSel"><option value="">全部主题</option></select>
+    <input id="search" type="search" placeholder="搜英文/中文">
+    <select id="themeSel"><option value="">主题</option></select>
     <select id="statusSel">
-      <option value="">全部状态</option><option value="fav">★ 收藏生词</option>
+      <option value="">状态</option><option value="fav">★ 收藏生词</option>
       <option value="unmastered">未掌握</option><option value="mastered">✓ 已掌握</option>
     </select>
   </div>
