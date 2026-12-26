@@ -44,10 +44,11 @@ button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight
 .illus .lvl{position:absolute;top:12px;right:12px;z-index:2;background:var(--red);color:#fff;border-radius:6px;padding:3px 9px;font-size:.78rem;font-weight:800}
 .caption{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(90deg,#0a5aa6,#1283d8);color:#fff;text-align:center;font-weight:700;font-style:italic;padding:9px 12px;font-size:1.02rem}
 .entry{padding:16px 20px 20px}
-.head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--blue);padding-bottom:10px}
-.head .w{font-size:2.35rem;font-weight:800;color:var(--blue);font-family:Georgia,"Times New Roman",serif;line-height:1.1;word-break:break-word}
-.head .ipa{color:var(--mut);font-size:1.05rem}
-.head .pos{color:var(--red);font-weight:800;font-style:italic}
+.head{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;border-bottom:2px solid var(--blue);padding-bottom:10px}
+.head .w{font-size:clamp(1.3rem,6.8vw,2.1rem);white-space:nowrap;flex:0 1 auto;min-width:0;font-weight:800;color:var(--blue);font-family:Georgia,"Times New Roman",serif;line-height:1.1}
+.head .ipa{color:var(--mut);font-size:clamp(.78rem,3.4vw,1rem);white-space:nowrap;flex:0 1 auto;min-width:0}
+.head .pos{color:var(--red);font-weight:800;font-style:italic;white-space:nowrap;flex:none}
+.head .speak{margin-left:auto;flex:none;width:42px;height:42px;font-size:1.15rem}
 .speak{border-radius:50%;width:46px;height:46px;padding:0;font-size:1.25rem;background:var(--chip);border-color:transparent}
 .zh{font-size:1.45rem;font-weight:800;margin:14px 0 2px}
 .def{color:var(--mut);font-style:italic;font-family:Georgia,serif}
@@ -92,7 +93,7 @@ button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight
 .opts button.wrong{background:var(--red);border-color:var(--red);color:#fff}
 .quiz .next{width:100%;margin-top:16px;background:var(--blue);color:#fff;border-color:var(--blue);font-weight:800;border-radius:12px;padding:12px}
 footer{color:var(--mut);font-size:.74rem;text-align:left;margin-top:30px;line-height:1.7}
-@media(max-width:480px){.illus .big{font-size:5rem}.head .w{font-size:2rem}.opts{grid-template-columns:1fr}}
+@media(max-width:480px){.illus .big{font-size:5rem}.head .w{font-size:clamp(1.25rem,6.4vw,1.9rem)}.opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
